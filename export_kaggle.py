@@ -125,8 +125,12 @@ def export_market(mc):
     size_gb = os.path.getsize(db_path) / (1024 ** 3)
     print(f"  [{mc.key.upper()}] Found DB: {db_path} ({size_gb:.2f} GB)")
 
-    conn = sqlite3.connect(db_path)
-    available_cols = get_available_columns(conn, mc.table)
+    try:
+        conn = sqlite3.connect(db_path)
+        available_cols = get_available_columns(conn, mc.table)
+    except Exception as e:
+        print(f"  [{mc.key.upper()}] DB error: {e} -- skipping")
+        return None
     sql = build_query(mc, available_cols)
 
     fx_rate = FX_TO_USD.get(mc.currency, 1.0)
