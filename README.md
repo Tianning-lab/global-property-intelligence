@@ -42,7 +42,7 @@ python cli.py dashboard
 To load data from the Kaggle dataset:
 
 ```bash
-# Download from: https://www.kaggle.com/datasets/nwcadvisory/global-property-transactions
+# Download from: https://www.kaggle.com/datasets/ningtianning/global-property-transactions
 python cli.py ingest --source kaggle --path ./data/
 python cli.py dashboard
 ```
@@ -194,7 +194,7 @@ POST /v1/analyze                         # Run any analytics module
 
 The full transaction dataset is available on Kaggle for direct download:
 
-**[Global Property Transactions: 11 Markets, 48M+ Sales](https://www.kaggle.com/datasets/nwcadvisory/global-property-transactions)**
+**[Global Property Transactions: 11 Markets, 48M+ Sales](https://www.kaggle.com/datasets/ningtianning/global-property-transactions)**
 
 Updated monthly. Includes pre-built CSV files with the unified schema applied.
 
